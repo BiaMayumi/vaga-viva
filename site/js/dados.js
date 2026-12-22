@@ -8,7 +8,7 @@
   function v(id, pessoa, dia, hora, tipo, antecedencia, unidade, status) {
     return { id: id, pessoa: pessoa, dia: dia, hora: hora, tipo: tipo, antecedencia: antecedencia, unidade: unidade, status: status || "aguardando" };
   }
-  var N = "UBS Jardim Modelo", C = "unidade Modelo Centro";
+  var N = "UBS Jardim Modelo", C = "Policlínica Modelo Centro";
   raiz.dadosIniciais = function () {
     var pessoas = {};
     [

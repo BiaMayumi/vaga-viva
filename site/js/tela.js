@@ -32,7 +32,9 @@
   function formatar(v, curto) {
     var d = data(v.dia), semana = d.toLocaleDateString("pt-BR", { weekday: curto ? "short" : "long" }).replace(".", "");
     var dm = d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
-    return curto ? semana + " " + dm + ", " + v.hora : "na " + semana + ", " + dm + ", às " + v.hora + ", na " + (v.unidade);
+    var hora = v.hora.replace(/^0/, "").replace(":00", "h").replace(":", "h");
+    if (curto === "lista") return "Dia: " + d.toLocaleDateString("pt-BR", { weekday: "long" }) + ", " + dm + "\nHora: " + hora + "\nLocal: " + v.unidade;
+    return curto ? semana + " " + dm + ", " + hora : "na " + semana + ", " + dm + ", às " + hora + ", na " + (v.unidade);
   }
 
   /* Estado salvo só neste navegador; recomeça a cada dia para as datas fazerem sentido. */
@@ -67,7 +69,7 @@
     var lista = [
       { ok: liberou, t: "1. Alguém desmarca", d: "Bruno tem um exame de vista e não vai poder ir.", b: function () { return botao("passo-1", "Bruno desmarca", function () { app.lembrar("a3"); app.responder("bruno", "Preciso cancelar"); abrir("bruno", true); }); } },
       { ok: encheu || !!oferta && !s.novas[oferta.oferta], t: "2. A fila é avisada sozinha", d: quemRecebe ? quemRecebe + " é a próxima pessoa da fila e já recebeu a mensagem." : "A próxima pessoa recebe a mensagem na hora.", b: function () { return oferta && botao("passo-2", "Abrir o celular de " + quemRecebe, function () { abrir(oferta.oferta, true); }); } },
-      { ok: encheu, t: "3. A vaga é preenchida", d: "Com um toque, a pessoa sai da fila e entra na agenda. Se não puder, a vaga segue para a próxima.", b: function () { return oferta && botao("passo-3", quemRecebe + " aceita", function () { var id = oferta.oferta; app.responder(id, "1"); abrir(id, true); }); } }
+      { ok: encheu, t: "3. A vaga é preenchida", d: "Um toque em “Sim, eu vou” e ela entra na agenda. Se não puder, a vaga segue para a próxima.", b: function () { return oferta && botao("passo-3", quemRecebe + " aceita", function () { var id = oferta.oferta; app.responder(id, "1"); abrir(id, true); }); } }
     ];
     var atual = lista.findIndex(function (p) { return !p.ok; });
     trocar($("passos"), lista.map(function (p, i) {
@@ -101,7 +103,7 @@
       else if (v.status === "avisado") acoes.push(p.semMensagem || p.chamar ? "Equipe deve ligar" : "Aguardando resposta");
       else if (v.status === "confirmado") acoes.push(el("span", { class: "ok" }, "Confirmado"));
       else if (v.status === "livre") acoes.push("Livre para encaixe");
-      else { registrar(true, "Aceitou por telefone"); registrar(false, v.status === "oferecida" ? "Prazo acabou" : "Não respondeu"); }
+      else { registrar(true, "Aceitou por telefone"); registrar(false, v.status === "oferecida" ? "4h sem resposta" : "Não respondeu"); }
       return el("li", { class: v.reaproveitada || v.trocada || v.status === "oferecida" ? "salva" : "" }, el("div", {}, el("b", {}, p ? p.nome : "Vaga liberada"), el("small", {}, formatar(v, true) + ", " + TIPO[v.tipo]), p ? el("small", {}, p.semMensagem ? "Contato: agente de saúde" : "Contato: " + p.canal) : null), meio, el("div", { class: "acoes" }, ...acoes));
     }));
   }

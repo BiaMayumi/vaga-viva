@@ -1,6 +1,6 @@
 # Vaga Viva
 
-**Alguém desmarcou? A próxima pessoa da fila já recebe a vaga.**
+**Chega de chá de cadeira.**
 
 Protótipo que avisa automaticamente a próxima pessoa da fila quando um paciente do SUS desmarca uma consulta ou exame. Ela aceita com um toque e a vaga não fica vazia.
 
@@ -17,7 +17,7 @@ Lembrete ajuda quem esquece, mas nem todos faltam por isso. Em um [estudo na Sci
 ## Como funciona
 
 1. **Alguém desmarca** pelo WhatsApp ou por SMS (simulados), ou avisa a equipe.
-2. **A próxima pessoa da fila é avisada** automaticamente, por ordem de chegada, e a vaga fica reservada por 2 horas.
+2. **A próxima pessoa da fila é avisada** automaticamente, por ordem de chegada, e a vaga fica reservada por até 4 horas.
 3. **A vaga é preenchida** quando ela aceita. Se não puder ou não responder, a vaga segue para a pessoa seguinte.
 
 Quem só precisa de outro horário também pode trocar com outro paciente ou escolher um horário livre. No protótipo, o fim do prazo é simulado por um botão.

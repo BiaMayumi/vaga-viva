@@ -125,9 +125,9 @@
       var p = pessoa(v.pessoa);
       return prever({ vinculo: p.vinculo, faltas: p.faltas, anteriores: p.anteriores, antecedencia: v.antecedencia, tipo: v.tipo, turno: periodo(v.hora) === "noite" ? "alternativo" : "comercial" });
     }
-    function oi(p) { return "Oi, " + p.nome.split(" ")[0] + "! Aqui é o Vaga Viva, assistente automático da rede de saúde.\n\n"; }
+    function oi(p) { return "Oi, " + p.nome.split(" ")[0] + "! Aqui é o Vaga Viva, da rede de saúde.\n\n"; }
     var MENU = [["1", "Vou"], ["2", "Preciso de outro horário"], ["3", "Cancelar"], ["4", "Falar com a equipe"]];
-    var QUER = [["1", "Quero a vaga"], ["2", "Não posso"]];
+    var QUER = [["1", "Sim, eu vou"], ["2", "Não posso"]];
     var TOPA = [["1", "Aceito trocar"], ["2", "Prefiro manter"]];
 
     function pedidoPara(vid) { return s.vagas.find(function (x) { return x.troca === vid; }); }
@@ -135,7 +135,7 @@
       var v = vaga(vid), p = pessoa(v.pessoa);
       if (p.semMensagem || v.status !== "aguardando" || pedidoPara(vid)) return false;
       v.status = "avisado"; s.contexto[p.id] = { modo: "lembrete", vaga: vid };
-      dizer(p.id, oi(p) + "Você tem um atendimento " + formatar(v) + ".\n\nVocê consegue ir? Se esse horário não der, eu procuro alguém para trocar com você.", MENU);
+      dizer(p.id, oi(p) + "Seu atendimento está chegando:\n\n" + formatar(v, "lista") + "\n\nVocê consegue ir? Se não der, eu ajudo a achar outro horário.", MENU);
       anotar("Lembrete enviado para " + p.nome + ".");
       return true;
     }
@@ -235,7 +235,7 @@
       v.status = "oferecida"; v.oferta = p.id;
       if (p.semMensagem) { anotar("Vaga reservada para " + p.nome + ". O contato é por ligação ou visita."); return; }
       s.contexto[p.id] = { modo: "oferta", vaga: v.id };
-      dizer(p.id, oi(p) + "Chegou a sua vez! Uma vaga abriu " + formatar(v) + ".\n\nEla está reservada para você por 2 horas. Você quer? Se não puder, seu lugar na fila continua o mesmo.", QUER);
+      dizer(p.id, oi(p) + "Boa notícia: chegou a sua vez!\n\n" + formatar(v, "lista") + "\n\nVocê consegue ir? Responda com calma, em até 4 horas.\n\nSe não puder, tudo bem. Você continua na fila, no mesmo lugar.", QUER);
       anotar("Mensagem automática para " + p.nome + ", a próxima pessoa da fila.");
     }
     function aceitar(v) {
@@ -243,12 +243,12 @@
       s.fila = s.fila.filter(function (f) { return !(f.pessoa === p.id && f.tipo === grupo(v.tipo)); });
       v.pessoa = p.id; v.oferta = null; v.status = "confirmado"; v.reaproveitada = true; v.antecedencia = v.dia;
       s.contexto[p.id] = { modo: "lembrete", vaga: v.id };
-      dizer(p.id, "Combinado! Seu atendimento ficou " + formatar(v) + ".\n\nLeve um documento com foto e o Cartão SUS.");
+      dizer(p.id, "Combinado! Esperamos você:\n\n" + formatar(v, "lista") + "\n\nLeve um documento com foto e o Cartão SUS.");
       anotar(p.nome + " aceitou a vaga e saiu da fila.");
     }
     function recusar(v, semResposta) {
       var p = pessoa(v.oferta); v.recusas.push(p.id); s.contexto[p.id] = null; v.oferta = null;
-      dizer(p.id, semResposta ? "O prazo acabou e a vaga foi para a próxima pessoa. Seu lugar na fila continua o mesmo." : "Tudo bem! Seu lugar na fila continua o mesmo. Aviso quando surgir outra vaga.");
+      dizer(p.id, semResposta ? "Não recebi sua resposta desta vez, e tudo bem. Você continua na fila, no mesmo lugar. Aviso quando chegar outra oportunidade." : "Tudo bem, obrigado por avisar! Você continua na fila, no mesmo lugar. Aviso quando chegar outra oportunidade.");
       anotar(p.nome + (semResposta ? " não respondeu" : " não pôde") + " e continua na mesma posição da fila.");
       proximoDaFila(v);
     }
@@ -279,7 +279,7 @@
       if (c.modo === "oferta") {
         if (acao === "1") return aceitar(v);
         if (naoPode) return recusar(v, false);
-        return dizer(pid, "Não entendi. Você quer esta vaga?", QUER);
+        return dizer(pid, "Desculpe, não entendi. Você consegue ir?", QUER);
       }
       if (c.modo === "espera") {
         if (acao === "3") return cancelar(v);
