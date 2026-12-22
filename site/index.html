@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaga Viva: troca de horários no SUS</title>
+<meta name="description" content="Protótipo que conecta pacientes do SUS para trocar horários de consultas e exames, para que nenhuma vaga fique vazia. Dados fictícios.">
+<meta name="theme-color" content="#ffc933">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="#conteudo"><img src="img/icone.svg" alt="" width="40" height="40">Vaga Viva</a>
+  <nav aria-label="Seções">
+    <a href="#demo">Demonstração</a><a href="#risco">Previsão</a><a href="#cidade">Na sua cidade</a><a href="#sobre">Sobre o projeto</a>
+  </nav>
+  <div class="acesso" role="group" aria-label="Acessibilidade">
+    <button id="bt-letra" type="button" aria-pressed="false">Letra maior</button>
+    <button id="bt-contraste" type="button" aria-pressed="false">Alto contraste</button>
+  </div>
+</header>
+<p class="aviso"><strong>Protótipo com dados fictícios.</strong> Não marca atendimentos reais, não envia mensagens de verdade e não substitui um profissional de saúde. Emergência: SAMU 192.</p>
+
+<main id="conteudo">
+<section class="faixa abertura">
+  <div>
+    <h1>Não pode ir? Alguém troca com você.</h1>
+    <p class="chamada">O Vaga Viva conecta pacientes do SUS que podem trocar o horário de consultas e exames entre si. Quem trabalha consegue ir, quem ajuda não espera mais por isso e a vaga não se perde.</p>
+    <p class="botoes"><a class="botao" href="#demo">Testar a troca</a><a class="botao claro" href="#cidade">Calcular para uma cidade</a></p>
+  </div>
+  <svg class="arte" viewBox="0 0 580 470" role="img" aria-label="Duas folhas de agenda trocando de lugar: Rafael tem 10h mas trabalha até as 17h; Nair tem 17h30 e pode de manhã."><g transform="translate(24 58) rotate(-6 110 130)"><path d="M14 18h220a14 14 0 0 1 14 14v230H28a14 14 0 0 1-14-14z" fill="#0e2f33" opacity=".22"/><rect width="220" height="256" rx="16" fill="#fff"/><path d="M0 60V16A16 16 0 0 1 16 0h188a16 16 0 0 1 16 16v44z" fill="#d9432f"/><circle cx="50" cy="22" r="8" fill="#ffc933"/><circle cx="110" cy="22" r="8" fill="#ffc933"/><circle cx="170" cy="22" r="8" fill="#ffc933"/><text x="110" y="51" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Quarta</text><text x="110" y="142" text-anchor="middle" fill="#0e2f33" font-size="72" font-weight="800" letter-spacing="-3">10h</text><path d="M24 168h172" stroke="#d9d3c4" stroke-width="2" stroke-dasharray="5 5"/><text x="110" y="196" text-anchor="middle" fill="#0e2f33" font-size="19" font-weight="800">Rafael</text><text x="110" y="219" text-anchor="middle" fill="#0e2f33" font-size="16">trabalha até</text><text x="110" y="239" text-anchor="middle" fill="#0e2f33" font-size="16">as 17h</text></g><g transform="translate(310 150) rotate(5 110 130)"><path d="M14 18h220a14 14 0 0 1 14 14v230H28a14 14 0 0 1-14-14z" fill="#0e2f33" opacity=".22"/><rect width="220" height="256" rx="16" fill="#fff"/><path d="M0 60V16A16 16 0 0 1 16 0h188a16 16 0 0 1 16 16v44z" fill="#0f6b63"/><circle cx="50" cy="22" r="8" fill="#ffc933"/><circle cx="110" cy="22" r="8" fill="#ffc933"/><circle cx="170" cy="22" r="8" fill="#ffc933"/><text x="110" y="51" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Sexta</text><text x="110" y="142" text-anchor="middle" fill="#0e2f33" font-size="72" font-weight="800" letter-spacing="-3">17h30</text><path d="M24 168h172" stroke="#d9d3c4" stroke-width="2" stroke-dasharray="5 5"/><text x="110" y="196" text-anchor="middle" fill="#0e2f33" font-size="19" font-weight="800">Nair</text><text x="110" y="219" text-anchor="middle" fill="#0e2f33" font-size="16">pode ir</text><text x="110" y="239" text-anchor="middle" fill="#0e2f33" font-size="16">de manhã</text></g><g fill="none" stroke="#0e2f33" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M262 66C330 16 424 28 452 106"/><path d="m424 90 30 20 18-32"/><path d="M296 412C228 462 134 448 108 366"/><path d="m136 384-30-22-18 32"/></g></svg>
+</section>
+
+<section class="faixa problema" aria-labelledby="t-problema">
+  <div class="duas">
+    <div>
+      <h2 id="t-problema">A cadeira fica vazia enquanto a fila espera</h2>
+      <p>Lembretes ajudam quem esqueceu. Mas nem todo mundo falta por esquecimento.</p>
+      <p class="destaque"><b>28%</b> das faltas aconteceram porque a consulta caía no horário de trabalho. Foi o motivo mais citado pelos pacientes.</p>
+      <p class="fonte"><a href="https://www.scielo.br/j/csc/a/cq5SKM6wzjp5tT5QJ3bvVPP/?lang=pt">Estudo na SciELO</a> sobre consultas odontológicas em Unidades de Saúde da Família de um município de grande porte. Outros estudos chegam a proporções diferentes.</p>
+    </div>
+    <div>
+      <h3>Pacientes que faltam, por cidade</h3>
+      <ul class="cidades"><li><span><a href="https://www.cuiaba.mt.gov.br/noticias/mais-de-21-mil-consultas-deixam-de-ser-realizadas-em-cuiaba-prefeitura-reforca-importancia-da-atualizacao-do-cartao-sus">Cuiabá (MT)</a><small>consultas em dois centros de especialidades, 1º semestre de 2026</small></span><b>38,7%</b><i style="width:100%"></i></li><li><span><a href="https://www.guiamuriae.com.br/noticias/saude/secretaria-de-saude-registra-reducao-no-absenteismo-em-muriae/">Muriaé (MG)</a><small>junho de 2026</small></span><b>29,3%</b><i style="width:76%"></i></li><li><span><a href="https://arede.info/curitibaermc/664566/mais-de-1-em-cada-4-pacientes-falta-a-consultas-e-exames-no-sus-em-campo-largo">Campo Largo (PR)</a><small>consultas, exames e terapias, 1º semestre de 2026</small></span><b>26,9%</b><i style="width:70%"></i></li><li><span><a href="https://www.informativopira.com.br/noticia/faltas-em-consultas-no-sus-passam-de-57-mil-em-tres-meses-e-impedem-reducao-de-filas">Piracicaba (SP)</a><small>geral, 1º trimestre de 2026</small></span><b>23,1%</b><i style="width:60%"></i></li><li><span><a href="https://pocosdecaldas.mg.gov.br/noticias/secretaria-de-saude-divulga-prestacao-de-contas-do-sus-referente-ao-1o-quadrimestre-de-2026/">Poços de Caldas (MG)</a><small>consultas, janeiro a abril de 2026</small></span><b>18,2%</b><i style="width:47%"></i></li></ul>
+      <p class="fonte">Cada cidade mede de um jeito e em um período. Os números mostram o tamanho do problema, não um ranking.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faixa caminhos" aria-labelledby="t-caminhos">
+  <h2 id="t-caminhos">Três chances antes de perder a vaga</h2>
+  <ol>
+    <li><h3>Trocar</h3><p>Procura alguém com o mesmo tipo de atendimento, na mesma unidade, que possa no horário de quem não consegue ir.</p></li>
+    <li><h3>Remarcar</h3><p>Se ninguém puder trocar, mostra os horários livres, começando pelo período pedido.</p></li>
+    <li><h3>Repassar</h3><p>A vaga que sobrar vai para a próxima pessoa da fila, por ordem de chegada.</p></li>
+  </ol>
+</section>
+
+<section class="faixa demo" id="demo" aria-labelledby="t-demo">
+  <div class="cabeca"><h2 id="t-demo">Faça uma troca acontecer</h2><button class="botao claro" id="bt-reiniciar" type="button">Recomeçar</button></div>
+  <ol class="passos" id="passos"></ol>
+  <p class="depois" id="depois" aria-live="polite"></p>
+  <div class="palco">
+    <div class="unidade">
+      <dl class="placar" id="placar"></dl>
+      <h3>Agenda da unidade</h3>
+      <ul class="agenda" id="agenda"></ul>
+      <div class="duas">
+        <div><h3>Fila de espera</h3><p class="nota">Ordem de chegada. O risco de falta nunca muda a posição.</p><ol class="fila" id="fila"></ol></div>
+        <div><h3>O que aconteceu</h3><ul class="registro" id="registro"></ul></div>
+      </div>
+    </div>
+    <div class="celular" id="celular">
+      <label for="quem">Celular de</label>
+      <select id="quem"></select>
+      <div class="tela">
+        <div class="contato"><img src="img/icone.svg" alt="" width="36" height="36"><span><b>Vaga Viva</b><small id="canal"></small></span></div>
+        <div class="mensagens" id="mensagens" role="log" aria-live="polite" aria-label="Conversa" tabindex="0"></div>
+        <div class="rapidas" id="rapidas"></div>
+        <form id="escrever"><label class="so-leitor" for="texto">Escreva sua resposta</label><input id="texto" autocomplete="off" maxlength="200" placeholder="Escreva sua resposta"><button type="submit">Enviar</button></form>
+      </div>
+      <button class="ouvir" id="bt-ouvir" type="button">Ouvir a última mensagem</button>
+    </div>
+  </div>
+</section>
+
+<section class="faixa previsao" id="risco" aria-labelledby="t-risco">
+  <h2 id="t-risco">Risco alto significa mais ajuda, nunca menos vaga</h2>
+  <p class="linha">A previsão ajuda a unidade a falar mais cedo com quem pode ter dificuldade, com tempo para achar uma troca.</p>
+  <div class="duas">
+    <form id="form-risco" class="campos">
+      <div><label for="f-vinculo">Situação de trabalho</label><select id="f-vinculo"><option value="clt">Carteira assinada</option><option value="autonomo">Trabalho por conta própria</option><option value="estudante">Estudante</option><option value="sem_trabalho">Sem trabalho no momento</option><option value="aposentado">Aposentadoria</option></select></div>
+      <div><label for="f-tipo">Atendimento</label><select id="f-tipo"><option value="primeira">Primeira consulta</option><option value="retorno">Retorno</option><option value="exame">Exame</option></select></div>
+      <div><label for="f-turno">Horário</label><select id="f-turno"><option value="comercial">Horário comercial</option><option value="alternativo">Depois das 17h</option></select></div>
+      <div><label for="f-ant">Marcado com antecedência de <output id="o-ant" for="f-ant"></output></label><input id="f-ant" type="range" min="1" max="120" value="45"></div>
+      <div><label for="f-anteriores">Atendimentos anteriores</label><input id="f-anteriores" type="number" inputmode="numeric" min="0" max="50" value="5"></div>
+      <div><label for="f-faltas">Faltas nesses atendimentos</label><input id="f-faltas" type="number" inputmode="numeric" min="0" max="50" value="2"></div>
+    </form>
+    <div class="resultado" id="resultado" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="faixa cidade" id="cidade" aria-labelledby="t-cidade">
+  <h2 id="t-cidade">Quantas vagas sua cidade poderia salvar?</h2>
+  <p class="linha">Coloque os números do seu município ou comece por um exemplo.</p>
+  <div class="duas">
+    <form id="form-cidade" class="campos um">
+      <div class="exemplos" role="group" aria-label="Exemplos"><button type="button" data-ex="campo">Campo Largo (PR)</button><button type="button" data-ex="pocos">Poços de Caldas (MG)</button><button type="button" data-ex="cuiaba">Cuiabá (MT)</button></div>
+      <div><label for="c-ag">Atendimentos agendados por mês</label><input id="c-ag" type="number" inputmode="numeric" min="0" max="10000000" value="11895"></div>
+      <div><label for="c-taxa">Taxa de falta: <output id="o-taxa" for="c-taxa"></output></label><input id="c-taxa" type="range" min="1" max="60" step="0.1" value="18.2"></div>
+      <div><label for="c-av">De quem faltaria, quantos passam a avisar: <output id="o-av" for="c-av"></output></label><input id="c-av" type="range" min="0" max="100" value="30"></div>
+      <div><label for="c-tr">De quem avisa, quantos conseguem trocar: <output id="o-tr" for="c-tr"></output></label><input id="c-tr" type="range" min="0" max="100" value="30"></div>
+      <div><label for="c-re">Das vagas que sobram, quantas a fila aproveita: <output id="o-re" for="c-re"></output></label><input id="c-re" type="range" min="0" max="100" value="50"></div>
+      <p class="nota">Os exemplos usam médias mensais dos balanços citados acima. Os três últimos controles são hipóteses para você variar, não resultados medidos.</p>
+    </form>
+    <div id="conta" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="faixa sobre" id="sobre" aria-labelledby="t-sobre">
+  <h2 id="t-sobre">Sobre o projeto</h2>
+  <div class="blocos">
+    <div><h3>O que é novo aqui</h3><p>Lembrar e remarcar pelo celular já começa a existir no SUS: o Ministério da Saúde <a href="https://forbes.com.br/forbes-saude/2026/09/whatsapp-sera-usado-para-confirmar-e-reagendar-consultas-do-sus/">anunciou esse serviço pelo WhatsApp</a>. O Vaga Viva parte daí e acrescenta a troca entre pacientes, que usa melhor os poucos horários fora do expediente sem precisar criar novos.</p></div>
+    <div><h3>Regras de uma troca justa</h3><p>Só recebe pedido quem aceitou participar. Quem ajuda nunca vai para uma data mais distante. As pessoas não sabem o nome uma da outra. Casos com prioridade clínica ficam fora, e dizer não nunca traz prejuízo.</p></div>
+    <div><h3>Para todo o Brasil</h3><p>As mensagens funcionam por WhatsApp ou por SMS, com respostas de um número. Quem não usa celular participa pelo agente de saúde, que registra a resposta depois da visita ou da ligação. O site é leve e não depende de sistema próprio da cidade.</p></div>
+    <div><h3>Privacidade e cuidado</h3><p>As mensagens não citam exame, especialidade nem risco. A pessoa pode falar com a equipe ou escrever SAIR sem perder o lugar. Se alguém citar sintomas graves, a resposta indica o SAMU. Nesta demonstração, tudo fica no seu navegador.</p></div>
+    <div><h3>Como a previsão funciona</h3><p>É uma regressão logística, escolhida por ser fácil de explicar. Aprendeu com <span id="m-n"></span> agendamentos sintéticos, criados por regras definidas no projeto. Em outros <span id="m-t"></span>, o AUC foi <span id="m-auc"></span> (0,5 é sorteio e 1 é acerto total). Isso não mede acerto com pacientes reais.</p></div>
+    <div><h3>O que falta para usar de verdade</h3><p>Integração com os sistemas de agendamento e de mensagens, validação das regras de troca com equipes de regulação, proteção de dados conforme a LGPD, testes com pacientes e um piloto comparado com uma unidade que não usa a troca.</p></div>
+  </div>
+</section>
+</main>
+<footer class="faixa rodape"><p>Vaga Viva, por Beatriz Mayumi. Projeto para o 1º Hackathon Tech Girls, tema saúde pública.</p><p><a href="https://github.com/BiaMayumi/vaga-viva">Código no GitHub</a></p></footer>
+<noscript><p class="aviso">A demonstração precisa de JavaScript ligado no navegador.</p></noscript>
+<script src="js/modelo.js"></script><script src="js/regras.js"></script><script src="js/dados.js"></script><script src="js/tela.js"></script>
+</body>
+</html>
