@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var CHAVE = "vaga-viva-v1";
+  var CHAVE = "vaga-viva-v2";
   var FAIXA = { alto: "risco alto", medio: "risco médio", baixo: "risco baixo" };
   var guardar = { ler: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, por: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* navegação privada */ } } };
 
@@ -40,7 +40,7 @@
   function iniciar(limpo) {
     var salvo = null;
     if (!limpo) { try { salvo = JSON.parse(guardar.ler(CHAVE)); } catch (e) { salvo = null; } }
-    if (!salvo || !salvo.s || salvo.s.criado !== new Date().toDateString()) salvo = { s: window.dadosIniciais(), quem: "rafael" };
+    if (!salvo || !salvo.s || salvo.s.criado !== new Date().toDateString()) salvo = { s: window.dadosIniciais(), quem: "bruno" };
     app = REGRAS.criar(salvo.s, formatar); quem = salvo.quem;
   }
 
@@ -62,57 +62,54 @@
   }
 
   function passos(s) {
-    var a1 = app.vaga("a1"), c = s.contexto.rafael, modo = c && c.modo;
-    var pedido = s.vagas.find(function (v) { return v.status === "trocando"; }), mudou = a1.pessoa !== "rafael";
+    var oferta = s.vagas.find(function (v) { return v.status === "oferecida"; }), quemRecebe = oferta && nome1(oferta.oferta);
+    var liberou = s.vagas.some(function (v) { return v.liberada; }), encheu = s.vagas.some(function (v) { return v.reaproveitada; });
     var lista = [
-      { ok: a1.status !== "aguardando", t: "1. Envie o lembrete", d: "Rafael tem carteira assinada e um horário no meio do expediente.", b: function () { return botao("passo-1", "Enviar para Rafael", function () { app.lembrar("a1"); abrir("rafael", true); }); } },
-      { ok: !!pedido || mudou || s.trocas > 0, t: "2. Diga que não pode", d: "Escreva do seu jeito no celular ou use o exemplo.", b: function () {
-        return modo === "lembrete" ? botao("passo-2", "“Não consigo, trabalho até as 17h”", function () { app.responder("rafael", "Não consigo, trabalho até as 17h"); abrir("rafael", true); })
-          : modo === "periodo" ? botao("passo-2", "“Depois das 17h”", function () { app.responder("rafael", "Depois das 17h"); abrir("rafael", true); }) : null; } },
-      { ok: s.trocas > 0, t: "3. Aceite a troca", d: pedido ? nome1(app.vaga(pedido.troca).pessoa) + " pode nesse período e recebeu o pedido." : "O pedido vai para quem aceita trocar e pode no outro horário.", b: function () {
-        return pedido && botao("passo-3", "Abrir o celular de " + nome1(app.vaga(pedido.troca).pessoa), function () { abrir(app.vaga(pedido.troca).pessoa, true); }); } }
+      { ok: liberou, t: "1. Alguém desmarca", d: "Bruno tem um exame de vista e não vai poder ir.", b: function () { return botao("passo-1", "Bruno desmarca", function () { app.lembrar("a3"); app.responder("bruno", "Preciso cancelar"); abrir("bruno", true); }); } },
+      { ok: encheu || !!oferta && !s.novas[oferta.oferta], t: "2. A fila é avisada sozinha", d: quemRecebe ? quemRecebe + " é a próxima pessoa da fila e já recebeu a mensagem." : "A próxima pessoa recebe a mensagem na hora.", b: function () { return oferta && botao("passo-2", "Abrir o celular de " + quemRecebe, function () { abrir(oferta.oferta, true); }); } },
+      { ok: encheu, t: "3. A vaga é preenchida", d: "Com um toque, a pessoa sai da fila e entra na agenda. Se não puder, a vaga segue para a próxima.", b: function () { return oferta && botao("passo-3", quemRecebe + " aceita", function () { var id = oferta.oferta; app.responder(id, "1"); abrir(id, true); }); } }
     ];
     var atual = lista.findIndex(function (p) { return !p.ok; });
     trocar($("passos"), lista.map(function (p, i) {
       return el("li", { class: p.ok ? "feito" : i === atual ? "agora" : "" }, el("div", {}, el("b", {}, p.t + (p.ok ? " (feito)" : "")), p.d), i === atual ? p.b() || null : null);
     }));
-    var bruno = app.vaga("a3").status === "aguardando";
-    trocar($("depois"), s.trocas > 0 ? ["Troca feita: os dois vão ser atendidos e nenhuma vaga se perdeu. ", bruno ? "Agora veja o que acontece quando alguém cancela. " : "Siga pelos botões da agenda para testar outros casos.", bruno ? botao("passo-b", "Bruno cancela", function () { app.lembrar("a3"); app.responder("bruno", "Preciso cancelar"); abrir("elza", true); }, true) : ""] : []);
+    var rafael = app.vaga("a1").status === "aguardando";
+    trocar($("depois"), encheu ? ["Pronto: a vaga desmarcada já tem dono, sem ninguém da unidade precisar ligar. ", rafael ? "E se a pessoa só precisar de outro horário? " : "Siga pelos botões da agenda para testar outros casos.", rafael ? botao("passo-b", "Ver a troca de horário", function () { app.lembrar("a1"); app.responder("rafael", "Só consigo depois das 17h"); abrir("nair", true); }, true) : ""] : []);
   }
   function nome1(id) { return app.pessoa(id).nome.split(" ")[0]; }
 
   function placar(s) {
     var conta = function (f) { return s.vagas.filter(f).length; };
-    trocar($("placar"), [["Presenças confirmadas", conta(function (v) { return v.status === "confirmado"; })], ["Trocas entre pacientes", s.trocas, "bom"], ["Vagas repassadas à fila", conta(function (v) { return v.reaproveitada; }), "bom"], ["Vagas vazias", conta(function (v) { return v.status === "livre"; })]]
+    trocar($("placar"), [["Vagas preenchidas pela fila", conta(function (v) { return v.reaproveitada; }), "bom"], ["Trocas de horário", s.trocas, "bom"], ["Presenças confirmadas", conta(function (v) { return v.status === "confirmado"; })], ["Vagas vazias", conta(function (v) { return v.status === "livre"; })]]
       .map(function (x) { return el("div", { class: x[2] || "" }, el("dt", {}, x[0]), el("dd", {}, x[1])); }));
   }
 
   function agenda(s) {
     var linhas = s.vagas.filter(function (v) { return v.status !== "reserva"; }).sort(function (a, b) { return a.dia - b.dia || a.hora.localeCompare(b.hora); });
     trocar($("agenda"), linhas.map(function (v) {
-      var p = v.pessoa && app.pessoa(v.pessoa), meio, acoes = [], pedido = app.pedidoPara(v.id), TIPO = { primeira: "primeira consulta", retorno: "consulta de retorno", exame: "exame" };
+      var p = v.pessoa && app.pessoa(v.pessoa), meio, acoes = [], pedido = app.pedidoPara(v.id), TIPO = { primeira: "primeira consulta", retorno: "consulta de retorno", exame: "exame de vista" };
       function registrar(sim, texto) { acoes.push(botao((sim ? "sim-" : "nao-") + v.id, texto, function () { app.registrar(v.id, sim); desenhar(); }, true)); }
       if (pedido) meio = el("div", {}, "Recebeu um pedido de troca. Se não aceitar, nada muda.");
       else if (v.status === "trocando") meio = el("div", {}, "Esperando " + app.pessoa(app.vaga(v.troca).pessoa).nome + " responder ao pedido de troca");
       else if (p && v.status !== "confirmado") {
         var r = app.risco(v);
         meio = el("div", { class: "chance " + r.faixa }, pct(r.p) + ", " + FAIXA[r.faixa] + " de falta", el("span", { class: "trilho" }, el("i", { largura: r.p * 100 })), el("small", {}, r.lembretes.length === 1 ? "1 lembrete planejado" : r.lembretes.length + " lembretes planejados"));
-      } else meio = el("div", {}, v.trocada ? "Horário trocado com outra pessoa" : v.reaproveitada ? "Vaga repassada: veio da fila" : v.remarcada ? "Escolheu um horário livre" : v.status === "confirmado" ? "Vai comparecer" : v.status === "oferecida" ? "Oferecida para " + app.pessoa(v.oferta).nome : "Sem interessados na fila");
+      } else meio = el("div", {}, v.trocada ? "Horário trocado com outra pessoa" : v.reaproveitada ? "Vaga preenchida pela fila" : v.remarcada ? "Escolheu um horário livre" : v.status === "confirmado" ? "Vai comparecer" : v.status === "oferecida" ? "Reservada para " + app.pessoa(v.oferta).nome + ", que já recebeu a mensagem" : "Sem interessados na fila");
       if (v.status === "aguardando" && p.semMensagem) { registrar(true, "Confirmou na visita"); registrar(false, "Não pode ir"); }
       else if (pedido) acoes.push("Aguardando resposta");
       else if (v.status === "aguardando") acoes.push(botao("lem-" + v.id, "Enviar lembrete", function () { app.lembrar(v.id); abrir(p.id, true); }, true));
       else if (v.status === "avisado") acoes.push(p.semMensagem || p.chamar ? "Equipe deve ligar" : "Aguardando resposta");
       else if (v.status === "confirmado") acoes.push(el("span", { class: "ok" }, "Confirmado"));
       else if (v.status === "livre") acoes.push("Livre para encaixe");
-      else { registrar(true, "Aceitou por telefone"); registrar(false, "Não respondeu"); }
-      return el("li", { class: v.reaproveitada || v.trocada ? "salva" : "" }, el("div", {}, el("b", {}, p ? p.nome : "Vaga liberada"), el("small", {}, formatar(v, true) + ", " + TIPO[v.tipo]), p ? el("small", {}, p.semMensagem ? "Contato: agente de saúde" : "Contato: " + p.canal) : null), meio, el("div", { class: "acoes" }, ...acoes));
+      else { registrar(true, "Aceitou por telefone"); registrar(false, v.status === "oferecida" ? "Prazo acabou" : "Não respondeu"); }
+      return el("li", { class: v.reaproveitada || v.trocada || v.status === "oferecida" ? "salva" : "" }, el("div", {}, el("b", {}, p ? p.nome : "Vaga liberada"), el("small", {}, formatar(v, true) + ", " + TIPO[v.tipo]), p ? el("small", {}, p.semMensagem ? "Contato: agente de saúde" : "Contato: " + p.canal) : null), meio, el("div", { class: "acoes" }, ...acoes));
     }));
   }
 
   function fila(s) {
-    trocar($("fila"), s.fila.slice().sort(function (a, b) { return a.tipo.localeCompare(b.tipo) || b.dias - a.dias; }).map(function (f, i, l) {
+    trocar($("fila"), s.fila.slice().sort(function (a, b) { return b.tipo.localeCompare(a.tipo) || b.dias - a.dias; }).map(function (f, i, l) {
       var pos = l.slice(0, i).filter(function (o) { return o.tipo === f.tipo; }).length + 1;
-      return el("li", {}, el("b", {}, app.pessoa(f.pessoa).nome), el("small", {}, pos + "º na fila de " + f.tipo + ", espera há " + f.dias + " dias"));
+      return el("li", {}, el("b", {}, app.pessoa(f.pessoa).nome), el("small", {}, pos + "º na fila de " + (f.tipo === "exame" ? "exame de vista" : "consulta") + ", espera há " + f.dias + " dias"));
     }));
   }
 
@@ -164,7 +161,7 @@
   function cidade() {
     var e = { agendados: Math.max(0, +$("c-ag").value || 0), taxa: $("c-taxa").value / 100, avisam: $("c-av").value / 100, trocam: $("c-tr").value / 100, reaproveitam: $("c-re").value / 100 }, r = REGRAS.cidade(e);
     $("o-taxa").textContent = pct1(e.taxa); $("o-av").textContent = pct(e.avisam); $("o-tr").textContent = pct(e.trocam); $("o-re").textContent = pct(e.reaproveitam);
-    var partes = [["b1", r.trocas, "resolvidas com troca entre pacientes"], ["b2", r.fila, "repassadas a quem está na fila"], ["b3", r.vazias, "avisadas, mas ainda vazias"], ["b4", r.semAviso, "perdidas sem aviso"]];
+    var partes = [["b1", r.fila, "preenchidas por quem está na fila"], ["b2", r.trocas, "resolvidas com troca de horário"], ["b3", r.vazias, "avisadas, mas ainda vazias"], ["b4", r.semAviso, "perdidas sem aviso"]];
     trocar($("conta"), [el("p", { class: "grande-n" }, num(r.salvas)), el("p", { class: "linha" }, "vagas aproveitadas por mês, das " + num(r.faltas) + " que hoje se perdem"),
       el("div", { class: "barra", "aria-hidden": "true" }, ...partes.map(function (p) { return el("i", { class: p[0], largura: r.faltas ? p[1] / r.faltas * 100 : 0 }); })),
       el("ul", { class: "chaves" }, ...partes.map(function (p) { return el("li", {}, el("i", { class: p[0] }), el("span", {}, el("b", {}, num(p[1])), " " + p[2])); }))]);

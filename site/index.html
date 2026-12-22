@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vaga Viva: troca de horários no SUS</title>
-<meta name="description" content="Protótipo que conecta pacientes do SUS para trocar horários de consultas e exames, para que nenhuma vaga fique vazia. Dados fictícios.">
+<title>Vaga Viva: a fila do SUS que anda sozinha</title>
+<meta name="description" content="Protótipo que avisa automaticamente a próxima pessoa da fila quando alguém desmarca uma consulta ou exame no SUS. Dados fictícios.">
 <meta name="theme-color" content="#ffc933">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,11 +27,11 @@
 <main id="conteudo">
 <section class="faixa abertura">
   <div>
-    <h1>Não pode ir? Alguém troca com você.</h1>
-    <p class="chamada">O Vaga Viva conecta pacientes do SUS que podem trocar o horário de consultas e exames entre si. Quem trabalha consegue ir, quem ajuda não espera mais por isso e a vaga não se perde.</p>
-    <p class="botoes"><a class="botao" href="#demo">Testar a troca</a><a class="botao claro" href="#cidade">Calcular para uma cidade</a></p>
+    <h1>Alguém desmarcou? A próxima pessoa da fila já recebe a vaga.</h1>
+    <p class="chamada">Quando um paciente do SUS desmarca uma consulta ou exame, o Vaga Viva avisa na hora a próxima pessoa da fila pelo WhatsApp. Ela aceita com um toque e a vaga não fica vazia.</p>
+    <p class="botoes"><a class="botao" href="#demo">Ver a fila andar</a><a class="botao claro" href="#cidade">Calcular para uma cidade</a></p>
   </div>
-  <svg class="arte" viewBox="0 0 580 470" role="img" aria-label="Duas folhas de agenda trocando de lugar: Rafael tem 10h mas trabalha até as 17h; Nair tem 17h30 e pode de manhã."><g transform="translate(24 58) rotate(-6 110 130)"><path d="M14 18h220a14 14 0 0 1 14 14v230H28a14 14 0 0 1-14-14z" fill="#0e2f33" opacity=".22"/><rect width="220" height="256" rx="16" fill="#fff"/><path d="M0 60V16A16 16 0 0 1 16 0h188a16 16 0 0 1 16 16v44z" fill="#d9432f"/><circle cx="50" cy="22" r="8" fill="#ffc933"/><circle cx="110" cy="22" r="8" fill="#ffc933"/><circle cx="170" cy="22" r="8" fill="#ffc933"/><text x="110" y="51" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Quarta</text><text x="110" y="142" text-anchor="middle" fill="#0e2f33" font-size="72" font-weight="800" letter-spacing="-3">10h</text><path d="M24 168h172" stroke="#d9d3c4" stroke-width="2" stroke-dasharray="5 5"/><text x="110" y="196" text-anchor="middle" fill="#0e2f33" font-size="19" font-weight="800">Rafael</text><text x="110" y="219" text-anchor="middle" fill="#0e2f33" font-size="16">trabalha até</text><text x="110" y="239" text-anchor="middle" fill="#0e2f33" font-size="16">as 17h</text></g><g transform="translate(310 150) rotate(5 110 130)"><path d="M14 18h220a14 14 0 0 1 14 14v230H28a14 14 0 0 1-14-14z" fill="#0e2f33" opacity=".22"/><rect width="220" height="256" rx="16" fill="#fff"/><path d="M0 60V16A16 16 0 0 1 16 0h188a16 16 0 0 1 16 16v44z" fill="#0f6b63"/><circle cx="50" cy="22" r="8" fill="#ffc933"/><circle cx="110" cy="22" r="8" fill="#ffc933"/><circle cx="170" cy="22" r="8" fill="#ffc933"/><text x="110" y="51" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Sexta</text><text x="110" y="142" text-anchor="middle" fill="#0e2f33" font-size="72" font-weight="800" letter-spacing="-3">17h30</text><path d="M24 168h172" stroke="#d9d3c4" stroke-width="2" stroke-dasharray="5 5"/><text x="110" y="196" text-anchor="middle" fill="#0e2f33" font-size="19" font-weight="800">Nair</text><text x="110" y="219" text-anchor="middle" fill="#0e2f33" font-size="16">pode ir</text><text x="110" y="239" text-anchor="middle" fill="#0e2f33" font-size="16">de manhã</text></g><g fill="none" stroke="#0e2f33" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M262 66C330 16 424 28 452 106"/><path d="m424 90 30 20 18-32"/><path d="M296 412C228 462 134 448 108 366"/><path d="m136 384-30-22-18 32"/></g></svg>
+  <svg class="arte" viewBox="0 0 580 470" role="img" aria-label="Um horário desmarcado às 14h vira uma mensagem no celular de Elza, a primeira da fila: chegou a sua vez, você quer a vaga?"><g transform="translate(18 40) rotate(-6 110 130)"><path d="M14 18h220a14 14 0 0 1 14 14v230H28a14 14 0 0 1-14-14z" fill="#0e2f33" opacity=".22"/><rect width="220" height="256" rx="16" fill="#fff"/><path d="M0 60V16A16 16 0 0 1 16 0h188a16 16 0 0 1 16 16v44z" fill="#d9432f"/><circle cx="50" cy="22" r="8" fill="#ffc933"/><circle cx="110" cy="22" r="8" fill="#ffc933"/><circle cx="170" cy="22" r="8" fill="#ffc933"/><text x="110" y="51" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Quinta</text><text x="110" y="142" text-anchor="middle" fill="#0e2f33" font-size="72" font-weight="800" letter-spacing="-3">14h</text><path d="M24 168h172" stroke="#d9d3c4" stroke-width="2" stroke-dasharray="5 5"/><text x="110" y="190" text-anchor="middle" fill="#0e2f33" font-size="19" font-weight="700">Exame de vista</text><g transform="translate(0 4) rotate(-5 110 224)"><rect x="34" y="208" width="152" height="34" rx="6" fill="#fff" stroke="#d9432f" stroke-width="4"/><text x="110" y="232" text-anchor="middle" fill="#b8321f" font-size="20" font-weight="800">Desmarcado</text></g></g><g fill="none" stroke="#0e2f33" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M130 336C146 410 222 432 292 392"/><path d="m262 382 32 9-10 32"/></g><rect x="330" y="40" width="236" height="410" rx="36" fill="#0e2f33" opacity=".22"/><rect x="316" y="26" width="236" height="410" rx="36" fill="#0e2f33"/><rect x="328" y="40" width="212" height="382" rx="24" fill="#efe8de"/><path d="M328 104V64a24 24 0 0 1 24-24h164a24 24 0 0 1 24 24v40z" fill="#075e54"/><text x="346" y="72" fill="#fff" font-size="18" font-weight="800">Vaga Viva</text><text x="346" y="92" fill="#fff" font-size="14">para Elza, 1ª da fila</text><path d="M342 124h170a14 14 0 0 1 14 14v138a14 14 0 0 1-14 14H356a14 14 0 0 1-14-14z" fill="#fff"/><g fill="#111b21" font-size="17"><text x="356" y="154" font-weight="800" font-size="19">Chegou a sua vez!</text><text x="356" y="184">Uma vaga abriu na</text><text x="356" y="207">quinta, às 14h.</text><text x="356" y="243">Você quer?</text></g><rect x="342" y="306" width="184" height="44" rx="12" fill="#0f6b63"/><text x="434" y="334" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">Quero a vaga</text><rect x="342" y="360" width="184" height="44" rx="12" fill="#fff" stroke="#0f6b63" stroke-width="2"/><text x="434" y="388" text-anchor="middle" fill="#0f6b63" font-size="17" font-weight="700">Não posso</text></svg>
 </section>
 
 <section class="faixa problema" aria-labelledby="t-problema">
@@ -51,16 +51,16 @@
 </section>
 
 <section class="faixa caminhos" aria-labelledby="t-caminhos">
-  <h2 id="t-caminhos">Três chances antes de perder a vaga</h2>
+  <h2 id="t-caminhos">O que acontece quando alguém desmarca</h2>
   <ol>
-    <li><h3>Trocar</h3><p>Procura alguém com o mesmo tipo de atendimento, na mesma unidade, que possa no horário de quem não consegue ir.</p></li>
-    <li><h3>Remarcar</h3><p>Se ninguém puder trocar, mostra os horários livres, começando pelo período pedido.</p></li>
-    <li><h3>Repassar</h3><p>A vaga que sobrar vai para a próxima pessoa da fila, por ordem de chegada.</p></li>
+    <li><h3>A próxima pessoa é avisada</h3><p>A vaga vai automaticamente para quem espera há mais tempo pelo mesmo atendimento. Ninguém da unidade precisa ligar.</p></li>
+    <li><h3>Sem resposta, a vaga segue</h3><p>Ela fica reservada por 2 horas. Se a pessoa não puder, passa para a próxima, e quem recusou mantém o lugar na fila.</p></li>
+    <li><h3>Só o horário não serve? Troca</h3><p>Quem ainda quer ser atendido pode trocar de horário com outro paciente que aceite.</p></li>
   </ol>
 </section>
 
 <section class="faixa demo" id="demo" aria-labelledby="t-demo">
-  <div class="cabeca"><h2 id="t-demo">Faça uma troca acontecer</h2><button class="botao claro" id="bt-reiniciar" type="button">Recomeçar</button></div>
+  <div class="cabeca"><h2 id="t-demo">Veja a fila andar sozinha</h2><button class="botao claro" id="bt-reiniciar" type="button">Recomeçar</button></div>
   <ol class="passos" id="passos"></ol>
   <p class="depois" id="depois" aria-live="polite"></p>
   <div class="palco">
@@ -89,7 +89,7 @@
 
 <section class="faixa previsao" id="risco" aria-labelledby="t-risco">
   <h2 id="t-risco">Risco alto significa mais ajuda, nunca menos vaga</h2>
-  <p class="linha">A previsão ajuda a unidade a falar mais cedo com quem pode ter dificuldade, com tempo para achar uma troca.</p>
+  <p class="linha">A previsão ajuda a unidade a falar mais cedo com quem pode ter dificuldade, com tempo para a vaga chegar a quem está na fila.</p>
   <div class="duas">
     <form id="form-risco" class="campos">
       <div><label for="f-vinculo">Situação de trabalho</label><select id="f-vinculo"><option value="clt">Carteira assinada</option><option value="autonomo">Trabalho por conta própria</option><option value="estudante">Estudante</option><option value="sem_trabalho">Sem trabalho no momento</option><option value="aposentado">Aposentadoria</option></select></div>
@@ -123,12 +123,12 @@
 <section class="faixa sobre" id="sobre" aria-labelledby="t-sobre">
   <h2 id="t-sobre">Sobre o projeto</h2>
   <div class="blocos">
-    <div><h3>O que é novo aqui</h3><p>Lembrar e remarcar pelo celular já começa a existir no SUS: o Ministério da Saúde <a href="https://forbes.com.br/forbes-saude/2026/09/whatsapp-sera-usado-para-confirmar-e-reagendar-consultas-do-sus/">anunciou esse serviço pelo WhatsApp</a>. O Vaga Viva parte daí e acrescenta a troca entre pacientes, que usa melhor os poucos horários fora do expediente sem precisar criar novos.</p></div>
-    <div><h3>Regras de uma troca justa</h3><p>Só recebe pedido quem aceitou participar. Quem ajuda nunca vai para uma data mais distante. As pessoas não sabem o nome uma da outra. Casos com prioridade clínica ficam fora, e dizer não nunca traz prejuízo.</p></div>
+    <div><h3>Por que é diferente</h3><p>O Ministério da Saúde <a href="https://forbes.com.br/forbes-saude/2026/09/whatsapp-sera-usado-para-confirmar-e-reagendar-consultas-do-sus/">anunciou um serviço no WhatsApp</a> para confirmar e remarcar consultas, com liberação da vaga de quem desiste. O Vaga Viva cuida do que vem depois: chama a fila sozinho, uma pessoa por vez, com prazo e sem ninguém perder o lugar. Também permite trocar de horário entre pacientes.</p></div>
+    <div><h3>Regras justas</h3><p>A fila segue a ordem de chegada, e o risco de falta nunca muda a posição. Casos com prioridade clínica continuam com a equipe de regulação. Na troca, só participa quem aceitou, e quem ajuda nunca vai para uma data mais distante.</p></div>
     <div><h3>Para todo o Brasil</h3><p>As mensagens funcionam por WhatsApp ou por SMS, com respostas de um número. Quem não usa celular participa pelo agente de saúde, que registra a resposta depois da visita ou da ligação. O site é leve e não depende de sistema próprio da cidade.</p></div>
     <div><h3>Privacidade e cuidado</h3><p>As mensagens não citam exame, especialidade nem risco. A pessoa pode falar com a equipe ou escrever SAIR sem perder o lugar. Se alguém citar sintomas graves, a resposta indica o SAMU. Nesta demonstração, tudo fica no seu navegador.</p></div>
     <div><h3>Como a previsão funciona</h3><p>É uma regressão logística, escolhida por ser fácil de explicar. Aprendeu com <span id="m-n"></span> agendamentos sintéticos, criados por regras definidas no projeto. Em outros <span id="m-t"></span>, o AUC foi <span id="m-auc"></span> (0,5 é sorteio e 1 é acerto total). Isso não mede acerto com pacientes reais.</p></div>
-    <div><h3>O que falta para usar de verdade</h3><p>Integração com os sistemas de agendamento e de mensagens, validação das regras de troca com equipes de regulação, proteção de dados conforme a LGPD, testes com pacientes e um piloto comparado com uma unidade que não usa a troca.</p></div>
+    <div><h3>O que falta para usar de verdade</h3><p>Integração com os sistemas de agendamento e de mensagens, validação das regras da fila e da troca com equipes de regulação, proteção de dados conforme a LGPD, testes com pacientes e um piloto comparado com uma unidade que não usa o sistema.</p></div>
   </div>
 </section>
 </main>

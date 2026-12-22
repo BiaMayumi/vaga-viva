@@ -1,8 +1,8 @@
 # Vaga Viva
 
-**Não pode ir? Alguém troca com você.**
+**Alguém desmarcou? A próxima pessoa da fila já recebe a vaga.**
 
-Protótipo que conecta pacientes do SUS para trocar horários de consultas e exames entre si. Quem não consegue ir não perde o atendimento, quem ajuda não passa a esperar mais e a vaga não fica vazia.
+Protótipo que avisa automaticamente a próxima pessoa da fila quando um paciente do SUS desmarca uma consulta ou exame. Ela aceita com um toque e a vaga não fica vazia.
 
 Projeto para o **1º Hackathon Tech Girls**, tema saúde pública.
 
@@ -16,19 +16,23 @@ Lembrete ajuda quem esquece, mas nem todos faltam por isso. Em um [estudo na Sci
 
 ## Como funciona
 
-1. **Trocar:** a pessoa diz que não pode e escolhe um período. O sistema procura alguém com o mesmo tipo de atendimento, na mesma unidade, que possa no horário dela.
-2. **Remarcar:** se ninguém puder trocar, mostra horários livres.
-3. **Repassar:** a vaga que sobrar vai para a próxima pessoa da fila, por ordem de chegada.
+1. **Alguém desmarca** pelo WhatsApp ou por SMS (simulados), ou avisa a equipe.
+2. **A próxima pessoa da fila é avisada** automaticamente, por ordem de chegada, e a vaga fica reservada por 2 horas.
+3. **A vaga é preenchida** quando ela aceita. Se não puder ou não responder, a vaga segue para a pessoa seguinte.
 
-### Regras da troca
+Quem só precisa de outro horário também pode trocar com outro paciente ou escolher um horário livre. No protótipo, o fim do prazo é simulado por um botão.
 
-- Só recebe pedido quem aceitou participar.
-- Quem ajuda nunca vai para uma data mais distante.
+### Regras da fila e da troca
+
+- O risco de falta nunca muda a posição na fila.
+- Quem recusa uma vaga mantém o lugar.
+
+- Só recebe pedido de troca quem aceitou participar.
+- Na troca, quem ajuda nunca vai para uma data mais distante.
 - As mensagens não revelam nomes, tipo de atendimento nem risco.
 - Casos com prioridade clínica ficam fora.
-- Dizer não, ou não responder, não muda nada para a pessoa.
 
-O algoritmo está em `candidatosTroca`, no arquivo [`site/js/regras.js`](site/js/regras.js).
+A fila está em `proximoDaFila` e a troca em `candidatosTroca`, no arquivo [`site/js/regras.js`](site/js/regras.js).
 
 ## O que dá para testar
 

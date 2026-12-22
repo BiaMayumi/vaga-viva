@@ -32,7 +32,7 @@
       ],
       fila: [
         { pessoa: "marcos", tipo: "consulta", dias: 74 }, { pessoa: "sonia", tipo: "consulta", dias: 61 }, { pessoa: "davi", tipo: "consulta", dias: 48 },
-        { pessoa: "elza", tipo: "exame", dias: 52 }, { pessoa: "caio", tipo: "exame", dias: 33 }
+        { pessoa: "elza", tipo: "exame", dias: 92 }, { pessoa: "caio", tipo: "exame", dias: 85 }
       ],
       conversas: {}, contexto: {}, novas: {}, registro: [], trocas: 0, criado: new Date().toDateString()
     };

@@ -235,8 +235,8 @@
       v.status = "oferecida"; v.oferta = p.id;
       if (p.semMensagem) { anotar("Vaga reservada para " + p.nome + ". O contato é por ligação ou visita."); return; }
       s.contexto[p.id] = { modo: "oferta", vaga: v.id };
-      dizer(p.id, oi(p) + "Surgiu uma vaga antes do previsto, " + formatar(v) + ".\n\nVocê quer? Se não puder, seu lugar na fila continua o mesmo.", QUER);
-      anotar("Vaga oferecida para " + p.nome + ", a próxima pessoa da fila.");
+      dizer(p.id, oi(p) + "Chegou a sua vez! Uma vaga abriu " + formatar(v) + ".\n\nEla está reservada para você por 2 horas. Você quer? Se não puder, seu lugar na fila continua o mesmo.", QUER);
+      anotar("Mensagem automática para " + p.nome + ", a próxima pessoa da fila.");
     }
     function aceitar(v) {
       var p = pessoa(v.oferta);
@@ -248,7 +248,7 @@
     }
     function recusar(v, semResposta) {
       var p = pessoa(v.oferta); v.recusas.push(p.id); s.contexto[p.id] = null; v.oferta = null;
-      dizer(p.id, semResposta ? "Como não tive resposta, ofereci a vaga para a próxima pessoa. Seu lugar na fila continua o mesmo." : "Tudo bem! Seu lugar na fila continua o mesmo. Aviso quando surgir outra vaga.");
+      dizer(p.id, semResposta ? "O prazo acabou e a vaga foi para a próxima pessoa. Seu lugar na fila continua o mesmo." : "Tudo bem! Seu lugar na fila continua o mesmo. Aviso quando surgir outra vaga.");
       anotar(p.nome + (semResposta ? " não respondeu" : " não pôde") + " e continua na mesma posição da fila.");
       proximoDaFila(v);
     }
